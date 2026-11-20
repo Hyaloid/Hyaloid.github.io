@@ -2,8 +2,8 @@
 layout: post
 title: Transformer 模型结构不完全详解
 subtitle: Transformer 究竟是什么？
-tags: [llm, Transformer]
-categories: [Machine Learning]
+tags: [llm, Transformer, Attention]
+categories: [Attention]
 comments: true
 thumbnail-img: /assets/img/20231118/transformer-architecture.png
 author: Hyaloid

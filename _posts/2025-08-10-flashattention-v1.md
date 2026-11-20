@@ -3,7 +3,7 @@ layout: post
 title: FlashAttention V1
 subtitle: 从 Online Softmax 到 FlashAttention
 tags: [MLSys, Attention, GPU]
-categories: [Machine Learning, Paper]
+categories: [Attention]
 comments: true
 author: Hyaloid
 ---

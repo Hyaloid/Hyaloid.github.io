@@ -3,7 +3,7 @@ layout: post
 title: FlashAttention V3
 subtitle: 用好 Hopper 的异步与低精度
 tags: [MLSys, Attention, GPU]
-categories: [Machine Learning, Paper]
+categories: [Attention]
 comments: true
 author: Hyaloid
 ---

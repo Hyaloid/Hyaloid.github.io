@@ -1,8 +1,8 @@
 ---
 layout: post
 title: Google & OpenAI 大模型之战
-tags: [llm, Google, OpenAI]
-categories: [Machine Learning]
+tags: [llm, Google, OpenAI, History]
+categories: [LLM]
 comments: true
 thumbnail-img: /assets/img/20231101/llm-evolution.png
 author: Hyaloid

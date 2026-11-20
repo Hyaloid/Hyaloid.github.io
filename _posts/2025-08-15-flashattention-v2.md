@@ -3,7 +3,7 @@ layout: post
 title: FlashAttention V2
 subtitle: 更好的并行与 warp 划分
 tags: [MLSys, Attention, GPU]
-categories: [Machine Learning, Paper]
+categories: [Attention]
 comments: true
 author: Hyaloid
 ---
