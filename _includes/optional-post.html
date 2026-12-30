@@ -1,0 +1,6 @@
+{%- assign related_post = site.posts | where: "path", include.path | first -%}
+{%- if related_post -%}
+  <a href="{{ related_post.url | relative_url }}">{{ include.title | escape }}</a>
+{%- else -%}
+  {{ include.title | escape }}
+{%- endif -%}

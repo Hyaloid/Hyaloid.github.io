@@ -25,7 +25,7 @@ PagedAttention 的目标是**解决大模型推理服务中 KV cache 显存利�
 
 ### Batching 与显存瓶颈
 
-提高推理吞吐的主要手段是 batching：同一 batch 中的请求共享模型参数，搬运参数的开销被分摊。[Continuous batching]({{ site.baseurl }}{% post_url 2026-11-17-continuous-batching %})（即 Orca 的 iteration-level scheduling）已经解决了请求到达时间不同、输入输出长度不同带来的调度问题，但**能同时 batch 多少个请求，仍然受限于用来存 KV cache 的显存**。
+提高推理吞吐的主要手段是 batching：同一 batch 中的请求共享模型参数，搬运参数的开销被分摊。{% include optional-post.html path="_posts/2026-11-17-continuous-batching.md" title="Continuous batching" %}（即 Orca 的 iteration-level scheduling）已经解决了请求到达时间不同、输入输出长度不同带来的调度问题，但**能同时 batch 多少个请求，仍然受限于用来存 KV cache 的显存**。
 
 以 A100 40GB 上服务 13B 模型为例：约 65% 的显存存放模型参数，近 30% 用来存放 KV cache，剩下一小部分是激活值。参数是固定的，激活值很小，所以 **KV cache 的管理方式直接决定了最大 batch size**。
 
@@ -227,7 +227,7 @@ Alpaca 上趋势类似。唯一的例外是 OPT-175B：它的 KV cache 可用显
 - **共享与 copy-on-write**：通过引用计数在 parallel sampling、beam search 和 shared prefix 中共享物理 block，只在写入共享 block 时复制；
 - **调度与抢占**：FCFS 调度，按序列 all-or-nothing 淘汰，用 swapping 或 recomputation 恢复。
 
-vLLM 的 shared prefix 需要服务提供方预先指定前缀，而且请求结束后 KV cache 就会被释放。后来的 [SGLang]({{ site.baseurl }}{% post_url 2026-11-17-sglang %}) 用 radix tree 把所有请求的 KV cache 当作 LRU cache 保留下来，实现了自动、多层次的前缀复用。
+vLLM 的 shared prefix 需要服务提供方预先指定前缀，而且请求结束后 KV cache 就会被释放。后来的 {% include optional-post.html path="_posts/2026-11-17-sglang.md" title="SGLang" %} 用 radix tree 把所有请求的 KV cache 当作 LRU cache 保留下来，实现了自动、多层次的前缀复用。
 
 ## 参考
 

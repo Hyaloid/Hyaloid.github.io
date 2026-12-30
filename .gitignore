@@ -8,6 +8,10 @@ _site
 Thumbs.db
 ehthumbs.db
 
+.vscode/
+vendor/
+.bundle/
+
 Gemfile.lock
 
 beautiful-jekyll-theme-*.gem
